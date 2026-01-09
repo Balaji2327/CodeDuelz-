@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+:root {
+  /* CodeDuelz Brand Colors (HSL) */
+  --void-bg: hsl(240, 10%, 4%);
+  --glass-surface: hsl(240, 10%, 10%);
+  --electric-blue: hsl(190, 100%, 50%);
+  --neon-purple: hsl(270, 100%, 60%);
+  --cyber-gold: hsl(45, 100%, 50%);
+  --text-white: hsl(0, 0%, 100%);
+  
+  --background: var(--void-bg);
+  --foreground: var(--text-white);
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  
+  /* Custom colors for CodeDuelz theme */
+  --color-void: var(--void-bg);
+  --color-glass: var(--glass-surface);
+  --color-electric: var(--electric-blue);
+  --color-neon: var(--neon-purple);
+  --color-gold: var(--cyber-gold);
+  --color-white: var(--text-white);
+}
+
+body {
+  background: var(--void-bg);
+  color: var(--text-white);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Advanced Cyberpunk Background */
+.cyber-void {
+  background: 
+    radial-gradient(circle at 20% 80%, hsl(270, 100%, 60%, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, hsl(190, 100%, 50%, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, hsl(45, 100%, 50%, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 60% 70%, hsl(190, 100%, 50%, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 10% 30%, hsl(270, 100%, 60%, 0.08) 0%, transparent 40%),
+    var(--void-bg);
+  position: relative;
+}
+
+.cyber-void::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(45deg, rgba(138, 43, 226, 0.01) 1px, transparent 1px),
+    linear-gradient(-45deg, rgba(255, 215, 0, 0.01) 1px, transparent 1px);
+  background-size: 50px 50px, 50px 50px, 100px 100px, 100px 100px;
+  pointer-events: none;
+  z-index: 1;
+  animation: grid-shift 20s linear infinite;
+}
+
+@keyframes grid-shift {
+  0% { transform: translate(0, 0); }
+  100% { transform: translate(50px, 50px); }
+}
+
+/* Enhanced Glass Morphism */
+.glass-card {
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent, 
+    rgba(255, 255, 255, 0.1), 
+    transparent);
+  transition: left 0.5s;
+}
+
+.glass-card:hover::before {
+  left: 100%;
+}
+
+/* Legendary Glow Effects */
+.glow-electric {
+  box-shadow: 
+    0 0 20px hsl(190, 100%, 50%, 0.5),
+    0 0 40px hsl(190, 100%, 50%, 0.3),
+    0 0 60px hsl(190, 100%, 50%, 0.1);
+}
+
+.glow-neon {
+  box-shadow: 
+    0 0 20px hsl(270, 100%, 60%, 0.5),
+    0 0 40px hsl(270, 100%, 60%, 0.3),
+    0 0 60px hsl(270, 100%, 60%, 0.1);
+}
+
+.glow-gold {
+  box-shadow: 
+    0 0 20px hsl(45, 100%, 50%, 0.5),
+    0 0 40px hsl(45, 100%, 50%, 0.3),
+    0 0 60px hsl(45, 100%, 50%, 0.1);
+}
+
+/* Clash of Clans Style Chunky Buttons */
+.coc-button {
+  background: linear-gradient(145deg, 
+    hsl(190, 100%, 55%) 0%, 
+    hsl(190, 100%, 45%) 100%);
+  border: 3px solid hsl(190, 100%, 60%);
+  border-radius: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 
+    0 4px 15px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.coc-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    0 0 30px hsl(190, 100%, 50%, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.coc-button:active {
+  transform: translateY(0);
+  box-shadow: 
+    0 2px 10px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.coc-button-disabled {
+  background: linear-gradient(145deg, 
+    hsl(240, 10%, 20%) 0%, 
+    hsl(240, 10%, 15%) 100%);
+  border: 3px solid hsl(240, 10%, 25%);
+  color: hsl(240, 10%, 40%);
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: 
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+/* Rarity Borders with Animation */
+.rarity-legendary {
+  border: 2px solid hsl(45, 100%, 50%);
+  background: linear-gradient(135deg, 
+    rgba(255, 215, 0, 0.1) 0%, 
+    rgba(255, 215, 0, 0.05) 100%);
+  animation: legendary-pulse 2s ease-in-out infinite alternate;
+}
+
+.rarity-epic {
+  border: 2px solid hsl(270, 100%, 60%);
+  background: linear-gradient(135deg, 
+    rgba(138, 43, 226, 0.1) 0%, 
+    rgba(138, 43, 226, 0.05) 100%);
+  animation: epic-pulse 2s ease-in-out infinite alternate;
+}
+
+.rarity-rare {
+  border: 2px solid hsl(190, 100%, 50%);
+  background: linear-gradient(135deg, 
+    rgba(0, 191, 255, 0.1) 0%, 
+    rgba(0, 191, 255, 0.05) 100%);
+  animation: rare-pulse 2s ease-in-out infinite alternate;
+}
+
+.rarity-common {
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  background: linear-gradient(135deg, 
+    rgba(255, 255, 255, 0.05) 0%, 
+    rgba(255, 255, 255, 0.02) 100%);
+}
+
+@keyframes legendary-pulse {
+  0% { box-shadow: 0 0 20px hsl(45, 100%, 50%, 0.3); }
+  100% { box-shadow: 0 0 40px hsl(45, 100%, 50%, 0.6); }
+}
+
+@keyframes epic-pulse {
+  0% { box-shadow: 0 0 20px hsl(270, 100%, 60%, 0.3); }
+  100% { box-shadow: 0 0 40px hsl(270, 100%, 60%, 0.6); }
+}
+
+@keyframes rare-pulse {
+  0% { box-shadow: 0 0 20px hsl(190, 100%, 50%, 0.3); }
+  100% { box-shadow: 0 0 40px hsl(190, 100%, 50%, 0.6); }
+}
+
+/* Resource Counter Animations */
+.resource-counter {
+  background: linear-gradient(145deg, 
+    rgba(255, 255, 255, 0.1) 0%, 
+    rgba(255, 255, 255, 0.05) 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.resource-counter:hover {
+  transform: scale(1.05);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Floating Animation for Icons */
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0.1; transform: scale(0.5); }
+  50% { opacity: 0.8; transform: scale(1.2); }
+}
+
+@keyframes streak {
+  0% { transform: translateY(-100vh) rotate(15deg); opacity: 0; }
+  10% { opacity: 0.2; }
+  90% { opacity: 0.2; }
+  100% { transform: translateY(100vh) rotate(15deg); opacity: 0; }
+}
+
+@keyframes pulse-orb {
+  0%, 100% { transform: scale(0.8); opacity: 0.05; }
+  50% { transform: scale(1.2); opacity: 0.15; }
+}
+
+@keyframes circuit-flow {
+  0%, 100% { opacity: 0; transform: scaleX(0); }
+  50% { opacity: 0.1; transform: scaleX(1); }
+}
+
+@keyframes nebula-drift {
+  0%, 100% { transform: translate(0, 0) scale(0.8); }
+  25% { transform: translate(20px, -30px) scale(1.1); }
+  50% { transform: translate(-15px, 20px) scale(0.9); }
+  75% { transform: translate(25px, 10px) scale(1.0); }
+}
+
+/* Toast Notification Styles */
+.toast-notification {
+  background: linear-gradient(135deg, 
+    rgba(0, 191, 255, 0.9) 0%, 
+    rgba(0, 150, 200, 0.9) 100%);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 191, 255, 0.5);
+  animation: toast-slide-in 0.5s ease-out;
+}
+
+@keyframes toast-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Header Title Animation */
+.title-glow {
+  background: linear-gradient(45deg, 
+    hsl(190, 100%, 50%), 
+    hsl(270, 100%, 60%), 
+    hsl(45, 100%, 50%));
+  background-size: 300% 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Card Hover Effects */
+.shop-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.shop-card:hover {
+  transform: translateY(-8px) rotateX(5deg);
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--void-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, 
+    hsl(190, 100%, 50%) 0%, 
+    hsl(270, 100%, 60%) 100%);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, 
+    hsl(190, 100%, 60%) 0%, 
+    hsl(270, 100%, 70%) 100%);
+}
+
+/* Hide potential notification buttons */
+[data-notification-button],
+.notification-button,
+button[aria-label*="notification" i],
+button[title*="notification" i],
+.chrome-notification-button,
+#notification-button,
+.notification-icon {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
